@@ -1,5 +1,5 @@
-import type { CreateRoadmapBody, PatchProfileBody } from '@pathpilot/shared';
-import type { GapPreview, LlmStats, Me, ProfileView, ProgressView, RoadmapListItem, RoadmapView, RoleView, SkillRef } from './types';
+import type { CreateRoadmapBody, PatchProfileBody, SuggestResourceBody } from '@pathpilot/shared';
+import type { GapPreview, LlmStats, Me, ProfileView, ProgressView, RoadmapListItem, ResourceItem, RoadmapView, RoleView, SkillRef } from './types';
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000/api/v1').replace(/\/$/, '');
 
@@ -70,6 +70,14 @@ export function createApi(headers: HeaderProvider) {
     listRoadmaps: () => req<RoadmapListItem[]>('GET', '/roadmaps'),
     replan: (id: string) => req<{ id: string; status: string }>('POST', `/roadmaps/${id}/replan`),
     setTask: (id: string, done: boolean) => req<{ id: string; done: boolean; progress: { done: number; total: number; percent: number }; streak: number }>('PATCH', `/tasks/${id}`, { json: { done } }),
+    resources: (q: { skill?: string; level?: number }) => {
+      const p = new URLSearchParams();
+      if (q.skill) p.set('skill', q.skill);
+      if (q.level) p.set('level', String(q.level));
+      p.set('limit', '100');
+      return req<ResourceItem[]>('GET', `/resources?${p}`);
+    },
+    suggestResource: (b: SuggestResourceBody) => req<{ status: 'pending' | 'exists'; id: string }>('POST', '/resources/suggest', { json: b }),
     llmStats: (days = 7) => req<LlmStats>('GET', `/admin/llm-stats?days=${days}`),
   };
 }

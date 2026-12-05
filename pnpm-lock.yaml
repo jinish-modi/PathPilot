@@ -134,7 +134,7 @@ importers:
         version: 7.3.2
       ts-jest:
         specifier: ^29.2.5
-        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7))(typescript@5.6.3)
+        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3)))(typescript@5.6.3)
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@types/node@22.20.7)(typescript@5.6.3)
@@ -190,6 +190,9 @@ importers:
       autoprefixer:
         specifier: ^10.4.20
         version: 10.7.1(postcss@8.5.34)
+      axe-core:
+        specifier: ^4.14.1
+        version: 4.14.1
       jest:
         specifier: ^29.7.0
         version: 29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3))
@@ -201,7 +204,7 @@ importers:
         version: 3.4.19(yaml@2.9.1)
       ts-jest:
         specifier: ^29.2.5
-        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7))(typescript@5.6.3)
+        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3)))(typescript@5.6.3)
       typescript:
         specifier: ~5.6.3
         version: 5.6.3
@@ -229,7 +232,7 @@ importers:
         version: 29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3))
       ts-jest:
         specifier: ^29.2.5
-        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7))(typescript@5.6.3)
+        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3)))(typescript@5.6.3)
       ts-node:
         specifier: ^10.9.2
         version: 10.9.2(@types/node@22.20.7)(typescript@5.6.3)
@@ -254,7 +257,7 @@ importers:
         version: 29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3))
       ts-jest:
         specifier: ^29.2.5
-        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7))(typescript@5.6.3)
+        version: 29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3)))(typescript@5.6.3)
       typescript:
         specifier: ~5.6.3
         version: 5.6.3
@@ -1486,6 +1489,10 @@ packages:
     resolution: {integrity: sha512-Cj6iGj/lVCf8iSFNZeSjpTbh42yO1uINg9pSYcBJ3wfTwWRk0xQGu2YAi/iON+RWEWGJlJNT+TNewBx05Wd9Sw==}
     engines: {node: '>= 18.0.0'}
     hasBin: true
+
+  axe-core@4.14.1:
+    resolution: {integrity: sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==}
+    engines: {node: '>=4'}
 
   babel-jest@29.7.0:
     resolution: {integrity: sha512-BrvGY3xZSwEcCzKvKsCi2GgHqDqsYkOP4/by5xCgIwGXQxIEh+8ew3gmrE1y7XRR6LHZIj6yLYnUi/mm2KXKBg==}
@@ -5328,6 +5335,8 @@ snapshots:
 
   aws-cdk@2.1149.0: {}
 
+  axe-core@4.14.1: {}
+
   babel-jest@29.7.0(@babel/core@7.29.17):
     dependencies:
       '@babel/core': 7.29.17
@@ -7735,7 +7744,7 @@ snapshots:
 
   ts-interface-checker@0.1.13: {}
 
-  ts-jest@29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7))(typescript@5.6.3):
+  ts-jest@29.4.15(@babel/core@7.29.17)(@jest/transform@29.7.0)(@jest/types@29.6.3)(babel-jest@29.7.0(@babel/core@7.29.17))(jest-util@29.7.0)(jest@29.7.0(@types/node@22.20.7)(ts-node@10.9.2(@types/node@22.20.7)(typescript@5.6.3)))(typescript@5.6.3):
     dependencies:
       bs-logger: 0.2.6
       fast-json-stable-stringify: 2.1.0

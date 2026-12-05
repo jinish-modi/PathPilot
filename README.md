@@ -61,7 +61,7 @@ Pipeline for one roadmap: **parse** the CV (cheap model, structured output, evid
 ```bash
 pnpm lint && pnpm typecheck && pnpm test      # unit tests: shared 20, api 53, web 10, infra 8
 pnpm --filter @pathpilot/api test:e2e         # 54 API flow tests (needs Postgres + Redis, see apps/api/test/helpers.ts)
-node apps/web/e2e/flow.mjs                    # browser flow with Playwright against running web + api
+node apps/web/e2e/flow.mjs                    # browser flow + axe accessibility checks (Playwright; needs running web + api)
 cd services/evals && python -m pytest         # 9 tests
 ```
 

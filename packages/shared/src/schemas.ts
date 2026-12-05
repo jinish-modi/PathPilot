@@ -85,4 +85,6 @@ export const SuggestResourceBody = z.object({
   note: z.string().max(400).optional(),
 });
 
+export type SuggestResourceBody = z.infer<typeof SuggestResourceBody>;
+
 export type RoadmapStatus = 'queued' | 'ready' | 'failed';

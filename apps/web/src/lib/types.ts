@@ -30,3 +30,5 @@ export interface LlmStats {
   costPerRoadmap: { count: number; avgUsd: number; maxUsd: number };
   byPurpose: { purpose: string; calls: number; errors: number; costUsd: number; avgLatencyMs: number; p95LatencyMs: number; inputTokens: number; outputTokens: number; cacheReadTokens: number }[];
 }
+
+export interface ResourceItem extends ResourceRef { description: string; skills: string[] }

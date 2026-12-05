@@ -19,6 +19,7 @@ export default function StartPage() {
   const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState('');
+  const [consent, setConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
@@ -35,6 +36,7 @@ export default function StartPage() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     if (!file && text.trim().length < 50) return setErr('Upload a CV file, or paste at least a few lines of text.');
+    if (!consent) return setErr('Please tick the box to confirm you agree to us processing your CV.');
     setBusy(true);
     setErr(null);
     try {
@@ -64,6 +66,7 @@ export default function StartPage() {
               <label htmlFor="cv-text" className="block text-sm font-medium">…or paste your CV text</label>
               <textarea id="cv-text" rows={8} value={text} disabled={!!file} onChange={(e) => setText(e.target.value)} className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 disabled:bg-slate-100" />
             </div>
+            <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-5 w-5 accent-brand-600" /><span>I agree to PathPilot analysing my CV to build my plan, as described in the <a href="/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-700 underline">privacy page</a>. I can delete it at any time.</span></label>
             {err && <Alert tone="error">{err}</Alert>}
             <Button type="submit" size="lg" disabled={busy} className="w-full">{busy ? <><Spinner /> Reading your CV…</> : 'Analyse my CV'}</Button>
           </form>

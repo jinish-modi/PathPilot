@@ -40,9 +40,14 @@ await page.getByText('You do not have a roadmap yet.').waitFor();
 ok(true, 'empty dashboard');
 
 await page.goto(`${BASE}/start`);
+await page.getByLabel(/I agree to PathPilot/).check();
 await page.getByRole('button', { name: 'Analyse my CV' }).click();
 ok(await page.getByText(/Upload a CV file, or paste/).isVisible(), 'empty CV rejected client-side');
+await page.getByLabel(/I agree to PathPilot/).uncheck();
 await page.getByLabel('…or paste your CV text').fill(CV);
+await page.getByRole('button', { name: 'Analyse my CV' }).click();
+ok(await page.getByText(/tick the box/).isVisible(), 'consent required');
+await page.getByLabel(/I agree to PathPilot/).check();
 await page.getByRole('button', { name: 'Analyse my CV' }).click();
 await page.waitForURL('**/profile/*');
 await page.getByRole('heading', { name: 'Your skills' }).waitFor();
@@ -127,6 +132,29 @@ await mp.goto(BASE);
 const overflow = await mp.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
 ok(!overflow, 'no horizontal scroll on mobile landing');
 await mp.screenshot({ path: `${OUT}/mobile.png` });
+
+await page.goto(`${BASE}/resources`);
+await page.getByRole('heading', { name: 'Free resource library' }).waitFor();
+await page.locator('ul a[href^="http"]').first().waitFor();
+await page.getByLabel('Skill', { exact: true }).first().selectOption({ index: 3 });
+ok(true, 'resource library filters');
+await page.getByLabel('Title').fill('A great free guide');
+await page.getByLabel('Link').fill('https://example.org/guide-' + Date.now());
+await page.getByRole('button', { name: 'Suggest' }).click();
+await page.getByText(/will be reviewed/).waitFor();
+ok(true, 'resource suggestion accepted');
+
+// accessibility: axe-core on key pages
+import_axe: {
+  const axeSrc = (await import('node:fs')).readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8');
+  for (const path of ['/', '/sign-in', '/resources', '/privacy', '/start', '/dashboard', '/settings']) {
+    await page.goto(BASE + path);
+    await page.waitForLoadState('networkidle');
+    await page.evaluate(axeSrc);
+    const res = await page.evaluate(async () => (await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa'] })).violations.map((v) => `${v.id} (${v.nodes.length})`));
+    ok(res.length === 0, `axe ${path}${res.length ? ': ' + res.join(', ') : ''}`);
+  }
+}
 
 await page.goto(`${BASE}/privacy`);
 ok(await page.getByRole('heading', { level: 1 }).isVisible(), 'privacy page');

@@ -15,6 +15,7 @@ export function SiteHeader() {
           <Compass aria-hidden className="h-5 w-5 text-brand-600" /> PathPilot
         </Link>
         <div className="flex items-center gap-1 text-sm">
+          <Link href="/resources" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>Resources</Link>
           {ready && signedIn ? (
             <>
               <Link href="/dashboard" className={buttonStyles({ variant: 'ghost', size: 'sm' })}>Dashboard</Link>

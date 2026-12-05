@@ -1,0 +1,650 @@
+[
+  {
+    "id": "ai-engineer-fresher-0",
+    "role": "ai-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Kira Mensah\nkira.mensah@example.com | +44 7700 993526 | linkedin.com/in/kira-mensah\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Shipped a project using swagger.\n- Integrated a project using scikit-learn.\n- Implemented a project using test coverage.\n- Shipped a project using retrieval augmented.\n- Deployed a project using monitoring.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "kira.mensah@example.com"
+    ],
+    "expectedSkills": {
+      "rest-api-design": 1,
+      "ml-fundamentals": 1,
+      "testing": 1,
+      "rag": 1,
+      "observability": 1
+    }
+  },
+  {
+    "id": "ai-engineer-fresher-1",
+    "role": "ai-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Dara Haddad\ndara.haddad@example.com | +44 7700 931628 | linkedin.com/in/dara-haddad\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Designed a project using model context protocol.\n- Optimised a project using guardrails.\n- Deployed a project using dockerfile.\n- Deployed a project using lora.\n- Implemented a project using scikit-learn.\n- Built a project using on-call.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "dara.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "mcp": 1,
+      "llm-safety": 1,
+      "docker": 1,
+      "fine-tuning": 1,
+      "ml-fundamentals": 1,
+      "sre-practices": 1
+    }
+  },
+  {
+    "id": "ai-engineer-mid-2",
+    "role": "ai-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Farah Tanaka\nfarah.tanaka@example.com | +44 7700 931206 | linkedin.com/in/farah-tanaka\n\nSoftware Engineer\n\nEXPERIENCE\n- Deployed a project using semantic search.\n- Shipped a project using prompt engineering.\n- Integrated a project using openai api.\n- Optimised a project using langchain.\n- Built a project using fastapi.\n- Deployed a project using integration test.\n- Built a project using dockerfile.\n- Designed a project using guardrails.\n- Deployed a project using llm eval.\n- Shipped a project using nest.js.\n- Integrated a project using cdk.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "farah.tanaka@example.com"
+    ],
+    "expectedSkills": {
+      "rag": 2,
+      "prompt-engineering": 2,
+      "llm-apis": 2,
+      "agents-tool-use": 2,
+      "python": 2,
+      "testing": 2,
+      "docker": 2,
+      "llm-safety": 2,
+      "llm-evals": 2,
+      "nestjs": 2,
+      "aws-cdk": 2
+    }
+  },
+  {
+    "id": "ai-engineer-mid-3",
+    "role": "ai-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Mina Haddad\nmina.haddad@example.com | +44 7700 944743 | linkedin.com/in/mina-haddad\n\nSoftware Engineer\n\nEXPERIENCE\n- Deployed a project using evals.\n- Optimised a project using tool use.\n- Integrated a project using llm safety.\n- Optimised a project using fine tuning.\n- Designed a project using llm.\n- Automated a project using prompt design.\n- Optimised a project using tensorflow.\n- Built a project using test coverage.\n- Automated a project using query optimisation.\n- Automated a project using flask.\n- Automated a project using system design.\n- Automated a project using technical strategy.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "mina.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "llm-evals": 2,
+      "agents-tool-use": 2,
+      "llm-safety": 2,
+      "fine-tuning": 2,
+      "llm-apis": 2,
+      "prompt-engineering": 2,
+      "ml-fundamentals": 2,
+      "testing": 2,
+      "sql": 2,
+      "python": 2,
+      "system-design": 2,
+      "architecture-decisions": 2
+    }
+  },
+  {
+    "id": "ai-engineer-senior-4",
+    "role": "ai-engineer",
+    "seniority": "senior",
+    "hoursPerWeek": 6,
+    "cv": "Hana Patel\nhana.patel@example.com | +44 7700 955562 | linkedin.com/in/hana-patel\n\nSenior Software Engineer\n\nEXPERIENCE\n- Implemented and led production containers work serving real users; owned containers for 3 years.\n- Designed and led production peft work serving real users; owned peft for 3 years.\n- Built and led production mcp work serving real users; owned mcp for 3 years.\n- Built and led production deep learning work serving real users; owned deep learning for 3 years.\n- Integrated and led production python work serving real users; owned python for 3 years.\n- Deployed and led production reranking work serving real users; owned reranking for 3 years.\n- Designed and led production query optimisation work serving real users; owned query optimisation for 3 years.\n- Built and led production tool use work serving real users; owned tool use for 3 years.\n- Designed and led production pytest work serving real users; owned pytest for 3 years.\n- Integrated and led production faiss work serving real users; owned faiss for 3 years.\n- Built and led production rest api work serving real users; owned rest api for 3 years.\n- Deployed and led production gpt-4 work serving real users; owned gpt-4 for 3 years.\n- Built and led production content moderation work serving real users; owned content moderation for 3 years.\n- Automated and led production eventbridge work serving real users; owned eventbridge for 3 years.\n- Built and led production vault work serving real users; owned vault for 3 years.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "hana.patel@example.com"
+    ],
+    "expectedSkills": {
+      "docker": 3,
+      "fine-tuning": 3,
+      "mcp": 3,
+      "ml-fundamentals": 3,
+      "python": 3,
+      "rag": 3,
+      "sql": 3,
+      "agents-tool-use": 3,
+      "testing": 3,
+      "embeddings-vector-db": 3,
+      "rest-api-design": 3,
+      "llm-apis": 3,
+      "llm-safety": 3,
+      "aws-lambda": 3,
+      "secrets-management": 3
+    }
+  },
+  {
+    "id": "backend-lead-fresher-0",
+    "role": "backend-lead",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Noor Larsen\nnoor.larsen@example.com | +44 7700 962194 | linkedin.com/in/noor-larsen\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Deployed a project using latency reduction.\n- Shipped a project using service mesh.\n- Implemented a project using rabbitmq.\n- Automated a project using estimation.\n- Optimised a project using high availability.\n- Designed a project using prowler.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "noor.larsen@example.com"
+    ],
+    "expectedSkills": {
+      "performance-tuning": 1,
+      "microservices": 1,
+      "message-queues": 1,
+      "engineering-planning": 1,
+      "system-design": 1,
+      "cloud-security-posture": 1
+    }
+  },
+  {
+    "id": "backend-lead-fresher-1",
+    "role": "backend-lead",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Noor Mensah\nnoor.mensah@example.com | +44 7700 932614 | linkedin.com/in/noor-mensah\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Deployed a project using estimation.\n- Integrated a project using technical strategy.\n- Implemented a project using clerk.\n- Deployed a project using playwright.\n- Optimised a project using nestjs.\n- Built a project using architecture design.\n- Built a project using rds.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "noor.mensah@example.com"
+    ],
+    "expectedSkills": {
+      "engineering-planning": 1,
+      "architecture-decisions": 1,
+      "auth-oauth": 1,
+      "testing": 1,
+      "nestjs": 1,
+      "system-design": 1,
+      "aws-core": 1
+    }
+  },
+  {
+    "id": "backend-lead-mid-2",
+    "role": "backend-lead",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Farah Haddad\nfarah.haddad@example.com | +44 7700 987975 | linkedin.com/in/farah-haddad\n\nSoftware Engineer\n\nEXPERIENCE\n- Optimised a project using profiling.\n- Built a project using sentry.\n- Deployed a project using test coverage.\n- Optimised a project using prisma.\n- Built a project using technical strategy.\n- Designed a project using architecture design.\n- Built a project using sso.\n- Automated a project using nodejs.\n- Implemented a project using sqs.\n- Shipped a project using express.js.\n- Implemented a project using troubleshooting.\n- Shipped a project using pulumi.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "farah.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "performance-tuning": 2,
+      "observability": 2,
+      "testing": 2,
+      "postgres": 2,
+      "architecture-decisions": 2,
+      "system-design": 2,
+      "auth-oauth": 2,
+      "typescript": 2,
+      "message-queues": 2,
+      "nestjs": 2,
+      "production-debugging": 2,
+      "terraform": 2
+    }
+  },
+  {
+    "id": "backend-lead-mid-3",
+    "role": "backend-lead",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Ivo Haddad\nivo.haddad@example.com | +44 7700 989876 | linkedin.com/in/ivo-haddad\n\nSoftware Engineer\n\nEXPERIENCE\n- Designed a project using microservice.\n- Designed a project using clerk.\n- Designed a project using elasticache.\n- Designed a project using performance tuning.\n- Optimised a project using nest.js.\n- Integrated a project using engineering manager.\n- Implemented a project using prisma.\n- Optimised a project using grafana.\n- Optimised a project using rfc.\n- Implemented a project using node.js.\n- Shipped a project using celery.\n- Integrated a project using benchmark suite.\n- Integrated a project using zapier.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "ivo.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "microservices": 2,
+      "auth-oauth": 2,
+      "redis": 2,
+      "performance-tuning": 2,
+      "nestjs": 2,
+      "tech-leadership": 2,
+      "postgres": 2,
+      "observability": 2,
+      "architecture-decisions": 2,
+      "typescript": 2,
+      "message-queues": 2,
+      "llm-evals": 2,
+      "webhooks-integrations": 2
+    }
+  },
+  {
+    "id": "backend-lead-senior-4",
+    "role": "backend-lead",
+    "seniority": "senior",
+    "hoursPerWeek": 6,
+    "cv": "Mina Novak\nmina.novak@example.com | +44 7700 964692 | linkedin.com/in/mina-novak\n\nSenior Software Engineer\n\nEXPERIENCE\n- Integrated and led production technical strategy work serving real users; owned technical strategy for 3 years.\n- Shipped and led production team lead work serving real users; owned team lead for 3 years.\n- Implemented and led production high availability work serving real users; owned high availability for 3 years.\n- Deployed and led production latency reduction work serving real users; owned latency reduction for 3 years.\n- Optimised and led production github actions work serving real users; owned github actions for 3 years.\n- Shipped and led production event-driven work serving real users; owned event-driven for 3 years.\n- Automated and led production nodejs work serving real users; owned nodejs for 3 years.\n- Implemented and led production elasticache work serving real users; owned elasticache for 3 years.\n- Deployed and led production scrum work serving real users; owned scrum for 3 years.\n- Shipped and led production celery work serving real users; owned celery for 3 years.\n- Optimised and led production nest.js work serving real users; owned nest.js for 3 years.\n- Implemented and led production cypress work serving real users; owned cypress for 3 years.\n- Built and led production oauth work serving real users; owned oauth for 3 years.\n- Integrated and led production restful work serving real users; owned restful for 3 years.\n- Optimised and led production eventbridge work serving real users; owned eventbridge for 3 years.\n- Shipped and led production hashing work serving real users; owned hashing for 3 years.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "mina.novak@example.com"
+    ],
+    "expectedSkills": {
+      "architecture-decisions": 3,
+      "tech-leadership": 3,
+      "system-design": 3,
+      "performance-tuning": 3,
+      "ci-cd": 3,
+      "microservices": 3,
+      "typescript": 3,
+      "redis": 3,
+      "engineering-planning": 3,
+      "message-queues": 3,
+      "nestjs": 3,
+      "testing": 3,
+      "auth-oauth": 3,
+      "rest-api-design": 3,
+      "aws-lambda": 3,
+      "cryptography-basics": 3
+    }
+  },
+  {
+    "id": "cloud-devops-engineer-fresher-0",
+    "role": "cloud-devops-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Omar Okafor\nomar.okafor@example.com | +44 7700 968494 | linkedin.com/in/omar-okafor\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Designed a project using docker compose.\n- Designed a project using networking.\n- Implemented a project using sla.\n- Automated a project using gitlab ci.\n- Integrated a project using sql injection.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "omar.okafor@example.com"
+    ],
+    "expectedSkills": {
+      "docker": 1,
+      "networking-basics": 1,
+      "sre-practices": 1,
+      "ci-cd": 1,
+      "owasp-web-security": 1
+    }
+  },
+  {
+    "id": "cloud-devops-engineer-fresher-1",
+    "role": "cloud-devops-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Farah Novak\nfarah.novak@example.com | +44 7700 919037 | linkedin.com/in/farah-novak\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Integrated a project using networking.\n- Optimised a project using infrastructure as code.\n- Implemented a project using slo.\n- Integrated a project using aws.\n- Shipped a project using kms.\n- Built a project using design review.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "farah.novak@example.com"
+    ],
+    "expectedSkills": {
+      "networking-basics": 1,
+      "terraform": 1,
+      "sre-practices": 1,
+      "aws-core": 1,
+      "secrets-management": 1,
+      "architecture-decisions": 1
+    }
+  },
+  {
+    "id": "cloud-devops-engineer-mid-2",
+    "role": "cloud-devops-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Farah Mensah\nfarah.mensah@example.com | +44 7700 956119 | linkedin.com/in/farah-mensah\n\nSoftware Engineer\n\nEXPERIENCE\n- Shipped a project using python.\n- Designed a project using dockerfile.\n- Designed a project using github.\n- Deployed a project using vpc.\n- Deployed a project using cdk.\n- Built a project using unix.\n- Shipped a project using ansible.\n- Built a project using ci/cd.\n- Built a project using bullmq.\n- Optimised a project using memcached.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "farah.mensah@example.com"
+    ],
+    "expectedSkills": {
+      "python": 2,
+      "docker": 2,
+      "git": 2,
+      "networking-basics": 2,
+      "aws-cdk": 2,
+      "bash-linux": 2,
+      "terraform": 2,
+      "ci-cd": 2,
+      "message-queues": 2,
+      "redis": 2
+    }
+  },
+  {
+    "id": "cloud-devops-engineer-mid-3",
+    "role": "cloud-devops-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Eli Reyes\neli.reyes@example.com | +44 7700 925265 | linkedin.com/in/eli-reyes\n\nSoftware Engineer\n\nEXPERIENCE\n- Integrated a project using circleci.\n- Deployed a project using s3.\n- Optimised a project using terraform.\n- Automated a project using cdk.\n- Shipped a project using pandas.\n- Automated a project using parameter store.\n- Built a project using ubuntu.\n- Automated a project using reliability.\n- Shipped a project using incident response.\n- Automated a project using prompt injection.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "eli.reyes@example.com"
+    ],
+    "expectedSkills": {
+      "ci-cd": 2,
+      "aws-core": 2,
+      "terraform": 2,
+      "aws-cdk": 2,
+      "python": 2,
+      "secrets-management": 2,
+      "bash-linux": 2,
+      "sre-practices": 2,
+      "incident-response": 2,
+      "llm-safety": 2
+    }
+  },
+  {
+    "id": "cloud-devops-engineer-senior-4",
+    "role": "cloud-devops-engineer",
+    "seniority": "senior",
+    "hoursPerWeek": 6,
+    "cv": "Noor Larsen\nnoor.larsen@example.com | +44 7700 964084 | linkedin.com/in/noor-larsen\n\nSenior Software Engineer\n\nEXPERIENCE\n- Designed and led production tcp/ip work serving real users; owned tcp/ip for 3 years.\n- Deployed and led production flask work serving real users; owned flask for 3 years.\n- Deployed and led production kubernetes work serving real users; owned kubernetes for 3 years.\n- Implemented and led production grafana work serving real users; owned grafana for 3 years.\n- Shipped and led production linux work serving real users; owned linux for 3 years.\n- Optimised and led production cloudformation work serving real users; owned cloudformation for 3 years.\n- Integrated and led production vault work serving real users; owned vault for 3 years.\n- Built and led production pull request work serving real users; owned pull request for 3 years.\n- Designed and led production ec2 work serving real users; owned ec2 for 3 years.\n- Integrated and led production docker compose work serving real users; owned docker compose for 3 years.\n- Implemented and led production aws cdk work serving real users; owned aws cdk for 3 years.\n- Automated and led production splunk work serving real users; owned splunk for 3 years.\n- Implemented and led production lora work serving real users; owned lora for 3 years.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "noor.larsen@example.com"
+    ],
+    "expectedSkills": {
+      "networking-basics": 3,
+      "python": 3,
+      "kubernetes": 3,
+      "observability": 3,
+      "bash-linux": 3,
+      "terraform": 3,
+      "secrets-management": 3,
+      "git": 3,
+      "aws-core": 3,
+      "docker": 3,
+      "aws-cdk": 3,
+      "security-logging-detection": 3,
+      "fine-tuning": 3
+    }
+  },
+  {
+    "id": "cloud-security-engineer-fresher-0",
+    "role": "cloud-security-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Dara Haddad\ndara.haddad@example.com | +44 7700 932328 | linkedin.com/in/dara-haddad\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Shipped a project using pulumi.\n- Built a project using soc.\n- Built a project using cspm.\n- Shipped a project using parameter store.\n- Implemented a project using clay.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "dara.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "terraform": 1,
+      "incident-response": 1,
+      "cloud-security-posture": 1,
+      "secrets-management": 1,
+      "data-enrichment": 1
+    }
+  },
+  {
+    "id": "cloud-security-engineer-fresher-1",
+    "role": "cloud-security-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Jun Tanaka\njun.tanaka@example.com | +44 7700 910053 | linkedin.com/in/jun-tanaka\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Implemented a project using terraform.\n- Deployed a project using aws.\n- Shipped a project using attack surface.\n- Integrated a project using appsec.\n- Implemented a project using dns.\n- Shipped a project using semantic search.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "jun.tanaka@example.com"
+    ],
+    "expectedSkills": {
+      "terraform": 1,
+      "aws-core": 1,
+      "threat-modeling": 1,
+      "owasp-web-security": 1,
+      "networking-basics": 1,
+      "rag": 1
+    }
+  },
+  {
+    "id": "cloud-security-engineer-mid-2",
+    "role": "cloud-security-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Noor Reyes\nnoor.reyes@example.com | +44 7700 946445 | linkedin.com/in/noor-reyes\n\nSoftware Engineer\n\nEXPERIENCE\n- Built a project using parameter store.\n- Deployed a project using stride.\n- Implemented a project using iam policies.\n- Deployed a project using image scanning.\n- Shipped a project using sql injection.\n- Optimised a project using flask.\n- Optimised a project using ubuntu.\n- Optimised a project using infrastructure as code.\n- Optimised a project using siem.\n- Implemented a project using kubernetes.\n- Automated a project using anthropic.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "noor.reyes@example.com"
+    ],
+    "expectedSkills": {
+      "secrets-management": 2,
+      "threat-modeling": 2,
+      "iam-least-privilege": 2,
+      "container-security": 2,
+      "owasp-web-security": 2,
+      "python": 2,
+      "bash-linux": 2,
+      "terraform": 2,
+      "security-logging-detection": 2,
+      "kubernetes": 2,
+      "llm-apis": 2
+    }
+  },
+  {
+    "id": "cloud-security-engineer-mid-3",
+    "role": "cloud-security-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Asha Haddad\nasha.haddad@example.com | +44 7700 913252 | linkedin.com/in/asha-haddad\n\nSoftware Engineer\n\nEXPERIENCE\n- Deployed a project using unix.\n- Implemented a project using runbook.\n- Designed a project using elk.\n- Automated a project using iam roles.\n- Implemented a project using pandas.\n- Designed a project using vpc.\n- Deployed a project using risk assessment.\n- Deployed a project using parameter store.\n- Automated a project using nist.\n- Designed a project using pulumi.\n- Implemented a project using clay.\n- Deployed a project using prompting.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "asha.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "bash-linux": 2,
+      "incident-response": 2,
+      "security-logging-detection": 2,
+      "aws-core": 2,
+      "python": 2,
+      "networking-basics": 2,
+      "threat-modeling": 2,
+      "secrets-management": 2,
+      "compliance-frameworks": 2,
+      "terraform": 2,
+      "data-enrichment": 2,
+      "prompt-engineering": 2
+    }
+  },
+  {
+    "id": "cloud-security-engineer-senior-4",
+    "role": "cloud-security-engineer",
+    "seniority": "senior",
+    "hoursPerWeek": 6,
+    "cv": "Kira Tanaka\nkira.tanaka@example.com | +44 7700 948870 | linkedin.com/in/kira-tanaka\n\nSenior Software Engineer\n\nEXPERIENCE\n- Integrated and led production flask work serving real users; owned flask for 3 years.\n- Integrated and led production runbook work serving real users; owned runbook for 3 years.\n- Deployed and led production iam work serving real users; owned iam for 3 years.\n- Shipped and led production infrastructure as code work serving real users; owned infrastructure as code for 3 years.\n- Implemented and led production cspm work serving real users; owned cspm for 3 years.\n- Integrated and led production ubuntu work serving real users; owned ubuntu for 3 years.\n- Integrated and led production encryption work serving real users; owned encryption for 3 years.\n- Automated and led production image scanning work serving real users; owned image scanning for 3 years.\n- Automated and led production kms work serving real users; owned kms for 3 years.\n- Integrated and led production hipaa work serving real users; owned hipaa for 3 years.\n- Automated and led production risk assessment work serving real users; owned risk assessment for 3 years.\n- Implemented and led production load balancer work serving real users; owned load balancer for 3 years.\n- Automated and led production iam roles work serving real users; owned iam roles for 3 years.\n- Shipped and led production data enrichment work serving real users; owned data enrichment for 3 years.\n- Automated and led production production issues work serving real users; owned production issues for 3 years.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "kira.tanaka@example.com"
+    ],
+    "expectedSkills": {
+      "python": 3,
+      "incident-response": 3,
+      "iam-least-privilege": 3,
+      "terraform": 3,
+      "cloud-security-posture": 3,
+      "bash-linux": 3,
+      "cryptography-basics": 3,
+      "container-security": 3,
+      "secrets-management": 3,
+      "compliance-frameworks": 3,
+      "threat-modeling": 3,
+      "networking-basics": 3,
+      "aws-core": 3,
+      "data-enrichment": 3,
+      "production-debugging": 3
+    }
+  },
+  {
+    "id": "forward-deployed-engineer-fresher-0",
+    "role": "forward-deployed-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Noor Silva\nnoor.silva@example.com | +44 7700 970731 | linkedin.com/in/noor-silva\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Automated a project using flask.\n- Shipped a project using dbt.\n- Deployed a project using debugging.\n- Integrated a project using prompt design.\n- Integrated a project using dns.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "noor.silva@example.com"
+    ],
+    "expectedSkills": {
+      "python": 1,
+      "data-pipelines": 1,
+      "production-debugging": 1,
+      "prompt-engineering": 1,
+      "networking-basics": 1
+    }
+  },
+  {
+    "id": "forward-deployed-engineer-fresher-1",
+    "role": "forward-deployed-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Noor Patel\nnoor.patel@example.com | +44 7700 997226 | linkedin.com/in/noor-patel\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Built a project using technical writing.\n- Implemented a project using data pipeline.\n- Designed a project using github.\n- Designed a project using root cause.\n- Designed a project using swagger.\n- Shipped a project using vector search.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "noor.patel@example.com"
+    ],
+    "expectedSkills": {
+      "technical-writing": 1,
+      "data-pipelines": 1,
+      "git": 1,
+      "production-debugging": 1,
+      "rest-api-design": 1,
+      "embeddings-vector-db": 1
+    }
+  },
+  {
+    "id": "forward-deployed-engineer-mid-2",
+    "role": "forward-deployed-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Kira Reyes\nkira.reyes@example.com | +44 7700 944873 | linkedin.com/in/kira-reyes\n\nSoftware Engineer\n\nEXPERIENCE\n- Implemented a project using restful.\n- Designed a project using pull request.\n- Implemented a project using documentation.\n- Integrated a project using docker.\n- Implemented a project using poc.\n- Automated a project using webhook.\n- Integrated a project using django.\n- Integrated a project using discovery calls.\n- Deployed a project using sales funnel.\n- Deployed a project using kafka.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "kira.reyes@example.com"
+    ],
+    "expectedSkills": {
+      "rest-api-design": 2,
+      "git": 2,
+      "technical-writing": 2,
+      "docker": 2,
+      "demo-prototyping": 2,
+      "webhooks-integrations": 2,
+      "python": 2,
+      "customer-discovery": 2,
+      "sales-process-basics": 2,
+      "message-queues": 2
+    }
+  },
+  {
+    "id": "forward-deployed-engineer-mid-3",
+    "role": "forward-deployed-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Jun Haddad\njun.haddad@example.com | +44 7700 954819 | linkedin.com/in/jun-haddad\n\nSoftware Engineer\n\nEXPERIENCE\n- Integrated a project using gitlab.\n- Implemented a project using docker compose.\n- Implemented a project using joins.\n- Automated a project using stakeholder.\n- Designed a project using debugging.\n- Shipped a project using etl.\n- Implemented a project using api design.\n- Integrated a project using tutorials.\n- Shipped a project using salesforce integration.\n- Optimised a project using outbound.\n- Designed a project using review standards.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "jun.haddad@example.com"
+    ],
+    "expectedSkills": {
+      "git": 2,
+      "docker": 2,
+      "sql": 2,
+      "customer-discovery": 2,
+      "production-debugging": 2,
+      "data-pipelines": 2,
+      "rest-api-design": 2,
+      "technical-writing": 2,
+      "webhooks-integrations": 2,
+      "sales-process-basics": 2,
+      "code-review": 2
+    }
+  },
+  {
+    "id": "forward-deployed-engineer-senior-4",
+    "role": "forward-deployed-engineer",
+    "seniority": "senior",
+    "hoursPerWeek": 6,
+    "cv": "Leo Reyes\nleo.reyes@example.com | +44 7700 946244 | linkedin.com/in/leo-reyes\n\nSenior Software Engineer\n\nEXPERIENCE\n- Built and led production prompt design work serving real users; owned prompt design for 3 years.\n- Designed and led production openapi work serving real users; owned openapi for 3 years.\n- Integrated and led production api integration work serving real users; owned api integration for 3 years.\n- Built and led production stakeholder work serving real users; owned stakeholder for 3 years.\n- Designed and led production docker work serving real users; owned docker for 3 years.\n- Integrated and led production bedrock work serving real users; owned bedrock for 3 years.\n- Optimised and led production data pipeline work serving real users; owned data pipeline for 3 years.\n- Shipped and led production mysql work serving real users; owned mysql for 3 years.\n- Built and led production flask work serving real users; owned flask for 3 years.\n- Implemented and led production github work serving real users; owned github for 3 years.\n- Integrated and led production prototype work serving real users; owned prototype for 3 years.\n- Automated and led production aws work serving real users; owned aws for 3 years.\n- Automated and led production mentoring work serving real users; owned mentoring for 3 years.\n- Implemented and led production pipeline work serving real users; owned pipeline for 3 years.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "leo.reyes@example.com"
+    ],
+    "expectedSkills": {
+      "prompt-engineering": 3,
+      "rest-api-design": 3,
+      "webhooks-integrations": 3,
+      "customer-discovery": 3,
+      "docker": 3,
+      "llm-apis": 3,
+      "data-pipelines": 3,
+      "sql": 3,
+      "python": 3,
+      "git": 3,
+      "demo-prototyping": 3,
+      "aws-core": 3,
+      "tech-leadership": 3,
+      "ci-cd": 3
+    }
+  },
+  {
+    "id": "gtm-engineer-fresher-0",
+    "role": "gtm-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Ivo Kowalski\nivo.kowalski@example.com | +44 7700 923524 | linkedin.com/in/ivo-kowalski\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Shipped a project using documentation.\n- Designed a project using sdr.\n- Automated a project using reporting.\n- Implemented a project using pipedrive.\n- Shipped a project using performance tuning.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "ivo.kowalski@example.com"
+    ],
+    "expectedSkills": {
+      "technical-writing": 1,
+      "sales-process-basics": 1,
+      "analytics-reporting": 1,
+      "crm-automation": 1,
+      "performance-tuning": 1
+    }
+  },
+  {
+    "id": "gtm-engineer-fresher-1",
+    "role": "gtm-engineer",
+    "seniority": "fresher",
+    "hoursPerWeek": 12,
+    "cv": "Farah Mensah\nfarah.mensah@example.com | +44 7700 950920 | linkedin.com/in/farah-mensah\n\nGraduate Software Engineer\n\nPROJECTS AND INTERNSHIPS\n- Optimised a project using prompt design.\n- Built a project using beautifulsoup.\n- Designed a project using runbooks.\n- Deployed a project using zapier.\n- Deployed a project using hubspot.\n- Built a project using runbook.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "farah.mensah@example.com"
+    ],
+    "expectedSkills": {
+      "prompt-engineering": 1,
+      "web-scraping": 1,
+      "technical-writing": 1,
+      "workflow-automation": 1,
+      "crm-automation": 1,
+      "incident-response": 1
+    }
+  },
+  {
+    "id": "gtm-engineer-mid-2",
+    "role": "gtm-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Farah Reyes\nfarah.reyes@example.com | +44 7700 929532 | linkedin.com/in/farah-reyes\n\nSoftware Engineer\n\nEXPERIENCE\n- Implemented a project using query optimisation.\n- Deployed a project using metabase.\n- Built a project using scrapy.\n- Optimised a project using data enrichment.\n- Implemented a project using workflow automation.\n- Optimised a project using sdr.\n- Automated a project using tutorials.\n- Shipped a project using bedrock.\n- Optimised a project using ci/cd.\n- Optimised a project using red teaming.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "farah.reyes@example.com"
+    ],
+    "expectedSkills": {
+      "sql": 2,
+      "analytics-reporting": 2,
+      "web-scraping": 2,
+      "data-enrichment": 2,
+      "workflow-automation": 2,
+      "sales-process-basics": 2,
+      "technical-writing": 2,
+      "llm-apis": 2,
+      "ci-cd": 2,
+      "llm-safety": 2
+    }
+  },
+  {
+    "id": "gtm-engineer-mid-3",
+    "role": "gtm-engineer",
+    "seniority": "mid",
+    "hoursPerWeek": 8,
+    "cv": "Chen Reyes\nchen.reyes@example.com | +44 7700 931061 | linkedin.com/in/chen-reyes\n\nSoftware Engineer\n\nEXPERIENCE\n- Integrated a project using dashboards.\n- Automated a project using javascript.\n- Designed a project using rest api.\n- Implemented a project using zapier.\n- Built a project using beautifulsoup.\n- Shipped a project using mysql.\n- Integrated a project using prompt design.\n- Optimised a project using runbooks.\n- Built a project using fastapi.\n- Designed a project using github.\n- Automated a project using gdpr.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "chen.reyes@example.com"
+    ],
+    "expectedSkills": {
+      "analytics-reporting": 2,
+      "typescript": 2,
+      "rest-api-design": 2,
+      "workflow-automation": 2,
+      "web-scraping": 2,
+      "sql": 2,
+      "prompt-engineering": 2,
+      "technical-writing": 2,
+      "python": 2,
+      "git": 2,
+      "compliance-frameworks": 2
+    }
+  },
+  {
+    "id": "gtm-engineer-senior-4",
+    "role": "gtm-engineer",
+    "seniority": "senior",
+    "hoursPerWeek": 6,
+    "cv": "Leo Larsen\nleo.larsen@example.com | +44 7700 939802 | linkedin.com/in/leo-larsen\n\nSenior Software Engineer\n\nEXPERIENCE\n- Automated and led production fastapi work serving real users; owned fastapi for 3 years.\n- Automated and led production automation workflows work serving real users; owned automation workflows for 3 years.\n- Deployed and led production pipeline management work serving real users; owned pipeline management for 3 years.\n- Integrated and led production reporting work serving real users; owned reporting for 3 years.\n- Integrated and led production zapier work serving real users; owned zapier for 3 years.\n- Automated and led production salesforce work serving real users; owned salesforce for 3 years.\n- Shipped and led production scraping work serving real users; owned scraping for 3 years.\n- Automated and led production clay work serving real users; owned clay for 3 years.\n- Automated and led production restful work serving real users; owned restful for 3 years.\n- Optimised and led production react work serving real users; owned react for 3 years.\n- Implemented and led production joins work serving real users; owned joins for 3 years.\n- Implemented and led production few-shot work serving real users; owned few-shot for 3 years.\n- Built and led production function calling work serving real users; owned function calling for 3 years.\n- Built and led production etl work serving real users; owned etl for 3 years.\n\nEDUCATION\nBSc Computer Science",
+    "pii": [
+      "leo.larsen@example.com"
+    ],
+    "expectedSkills": {
+      "python": 3,
+      "workflow-automation": 3,
+      "sales-process-basics": 3,
+      "analytics-reporting": 3,
+      "webhooks-integrations": 3,
+      "crm-automation": 3,
+      "web-scraping": 3,
+      "data-enrichment": 3,
+      "rest-api-design": 3,
+      "typescript": 3,
+      "sql": 3,
+      "prompt-engineering": 3,
+      "agents-tool-use": 3,
+      "data-pipelines": 3
+    }
+  }
+]

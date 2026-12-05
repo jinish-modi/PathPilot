@@ -1,0 +1,75 @@
+name: Evals
+on:
+  pull_request:
+    paths: ["apps/api/**", "packages/shared/**", "data/**", "services/evals/**"]
+  schedule:
+    - cron: "0 6 * * 1"   # weekly, against production when PROD_API_URL is set
+  workflow_dispatch:
+
+jobs:
+  gate:
+    name: PR gate (offline mock LLM)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env: { POSTGRES_USER: pathpilot, POSTGRES_PASSWORD: pathpilot, POSTGRES_DB: pathpilot }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U pathpilot" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://pathpilot:pathpilot@localhost:5432/pathpilot
+      REDIS_URL: redis://localhost:6379
+      ENCRYPTION_KEY: "11111111111111111111111111111111111111111111111111111111111111aa"
+      LLM_MODE: mock
+      EMBEDDINGS_PROVIDER: local
+      AUTH_MODE: dev
+      PORT: "4000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @pathpilot/shared build && pnpm --filter @pathpilot/api build
+      - run: pnpm --filter @pathpilot/api exec prisma migrate deploy
+      - run: pnpm --filter @pathpilot/api seed
+      - name: Start API
+        run: |
+          (cd apps/api && nohup node dist/main.js > ../../api.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf localhost:4000/api/v1/health && break; sleep 1; done
+      - run: pip install -r services/evals/requirements.txt
+      - name: Run evals and apply the gate
+        working-directory: services/evals
+        run: python -m pathpilot_evals.cli --api http://localhost:4000/api/v1 --out evals-report.json --gate | tee "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evals-report, path: services/evals/evals-report.json }
+      - if: failure()
+        run: tail -n 100 api.log
+
+  production:
+    name: Weekly production run (real Claude)
+    if: github.event_name == 'schedule' && vars.PROD_API_URL != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r services/evals/requirements.txt
+      - name: Run a sample against production (needs AUTH_MODE=dev staging or an eval account)
+        working-directory: services/evals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # enables the LLM judge
+        run: python -m pathpilot_evals.cli --api "${{ vars.PROD_API_URL }}" --out evals-report.json --limit 10 --gate | tee "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: evals-report-prod, path: services/evals/evals-report.json }

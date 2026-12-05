@@ -219,6 +219,10 @@ describe('weekly nudges and admin stats', () => {
     const second = await t.http.post('/api/v1/internal/nudges/run').set('x-cron-secret', 'cron-secret');
     expect(second.body.sent).toBe(0); // not twice in one week
   });
+  it('keeps the link-check trigger behind the cron secret', async () => {
+    expect((await t.http.post('/api/v1/internal/links/check')).status).toBe(403);
+    expect((await t.http.post('/api/v1/internal/links/check').set('x-cron-secret', 'nope')).status).toBe(403);
+  });
   it('shows cost per roadmap and per purpose to admins', async () => {
     const r = await t.as('admin@test.dev').get('/admin/llm-stats?days=1');
     expect(r.body.totals.calls).toBeGreaterThan(5);

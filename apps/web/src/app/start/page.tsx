@@ -49,7 +49,7 @@ export default function StartPage() {
   return (
     <Page>
       <Card className="mx-auto max-w-2xl">
-        <CardHeader><h1 className="text-2xl font-semibold">Start with your CV</h1><p className="mt-1 text-sm text-slate-600">We strip your name, email and phone before analysis, and encrypt the text we keep. You can delete it any time in Settings.</p></CardHeader>
+        <CardHeader><h1 className="text-2xl font-semibold">Start with your CV</h1><p className="mt-1 text-sm text-slate-600">We strip your email, phone and links before analysis, and encrypt the text we keep. You can delete it any time in Settings.</p></CardHeader>
         <CardContent>
           <form onSubmit={submit} className="space-y-5" noValidate>
             <div>

@@ -11,7 +11,7 @@ export default function Privacy() {
         <p>A CV is personal. This page says exactly what happens to yours.</p>
         <h2 className="pt-2 text-lg font-semibold">What we do</h2>
         <ul className="list-disc space-y-1 pl-5">
-          <li>We extract text from your upload and <strong>remove your name, email addresses, phone numbers and links</strong> before the text is analysed or stored.</li>
+          <li>We extract text from your upload and <strong>remove your email addresses, phone numbers, profile links and street addresses</strong> before the text is analysed or stored. Your name is kept so we can greet you; you can delete it any time.</li>
           <li>The remaining text is <strong>encrypted at rest</strong> (AES-256-GCM). The original file is never stored.</li>
           <li>The cleaned text is sent to an AI model provider to identify your skills and write your plan. We log only token counts, cost and latency for these calls, never your content.</li>
           <li>We use your email address to sign you in and, if you opt in, to send a weekly reminder.</li>

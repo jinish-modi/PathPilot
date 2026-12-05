@@ -159,6 +159,7 @@ export class RoadmapsService {
     const stage = rm.status === 'queued' ? await this.events.stage(id) : null;
     return {
       id: rm.id,
+      profileId: rm.profileId,
       status: rm.status,
       stage,
       error: rm.error,

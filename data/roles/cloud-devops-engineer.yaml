@@ -1,0 +1,17 @@
+slug: cloud-devops-engineer
+title: Cloud / DevOps Engineer
+description: Owns how software gets built, shipped and kept running on the cloud.
+skills:
+  - {skill: aws-core, level: 3, weight: 3}
+  - {skill: docker, level: 3, weight: 3}
+  - {skill: kubernetes, level: 3, weight: 3}
+  - {skill: terraform, level: 3, weight: 3}
+  - {skill: ci-cd, level: 3, weight: 3}
+  - {skill: observability, level: 3, weight: 2.5}
+  - {skill: bash-linux, level: 3, weight: 2}
+  - {skill: networking-basics, level: 3, weight: 2}
+  - {skill: sre-practices, level: 2, weight: 2}
+  - {skill: secrets-management, level: 2, weight: 1.5}
+  - {skill: aws-cdk, level: 2, weight: 1}
+  - {skill: python, level: 2, weight: 1}
+  - {skill: git, level: 3, weight: 1}

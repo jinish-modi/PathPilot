@@ -1,0 +1,18 @@
+slug: gtm-engineer
+title: GTM Engineer
+description: Builds the automation behind sales and marketing. Enrichment, CRM workflows, outbound systems and the reporting on top.
+skills:
+  - {skill: workflow-automation, level: 3, weight: 3}
+  - {skill: crm-automation, level: 3, weight: 3}
+  - {skill: webhooks-integrations, level: 3, weight: 2.5}
+  - {skill: data-enrichment, level: 3, weight: 2.5}
+  - {skill: prompt-engineering, level: 3, weight: 2.5}
+  - {skill: web-scraping, level: 2, weight: 2}
+  - {skill: sql, level: 2, weight: 2}
+  - {skill: python, level: 2, weight: 2}
+  - {skill: llm-apis, level: 2, weight: 2}
+  - {skill: analytics-reporting, level: 2, weight: 2}
+  - {skill: sales-process-basics, level: 2, weight: 2}
+  - {skill: rest-api-design, level: 2, weight: 1.5}
+  - {skill: typescript, level: 2, weight: 1}
+  - {skill: technical-writing, level: 1, weight: 0.5}

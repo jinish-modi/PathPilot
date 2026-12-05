@@ -1,0 +1,19 @@
+slug: cloud-security-engineer
+title: Cloud Security Engineer
+description: Keeps cloud accounts, workloads and data safe. Least-privilege access, detection, and a response plan that works.
+skills:
+  - {skill: iam-least-privilege, level: 3, weight: 3}
+  - {skill: cloud-security-posture, level: 3, weight: 3}
+  - {skill: aws-core, level: 3, weight: 2.5}
+  - {skill: threat-modeling, level: 3, weight: 2.5}
+  - {skill: security-logging-detection, level: 3, weight: 2.5}
+  - {skill: incident-response, level: 3, weight: 2.5}
+  - {skill: container-security, level: 2, weight: 2}
+  - {skill: secrets-management, level: 3, weight: 2}
+  - {skill: owasp-web-security, level: 2, weight: 2}
+  - {skill: networking-basics, level: 3, weight: 2}
+  - {skill: compliance-frameworks, level: 2, weight: 1.5}
+  - {skill: cryptography-basics, level: 2, weight: 1.5}
+  - {skill: terraform, level: 2, weight: 1.5}
+  - {skill: python, level: 2, weight: 1}
+  - {skill: bash-linux, level: 2, weight: 1}

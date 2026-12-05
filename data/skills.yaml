@@ -1,0 +1,71 @@
+# Canonical skill list. Roles, resources and parsed CVs all reference these slugs.
+# `aliases` are lowercase phrases the offline (mock) CV parser matches; the real parser uses the model.
+skills:
+  # Foundations
+  - {slug: git, name: Git and GitHub, category: foundations, aliases: [git, github, gitlab, pull request]}
+  - {slug: bash-linux, name: Linux and shell, category: foundations, aliases: [linux, bash, shell script, ubuntu, unix]}
+  - {slug: networking-basics, name: Networking basics, category: foundations, aliases: [networking, tcp/ip, dns, load balancer, vpc, http/2, tls]}
+  - {slug: sql, name: SQL, category: foundations, aliases: [sql, mysql, query optimisation, query optimization, joins]}
+  - {slug: python, name: Python, category: foundations, aliases: [python, pandas, django, flask, fastapi]}
+  - {slug: typescript, name: TypeScript and JavaScript, category: foundations, aliases: [typescript, javascript, node.js, nodejs, react, next.js]}
+  # Backend
+  - {slug: rest-api-design, name: REST API design, category: backend, aliases: [rest api, restful, openapi, swagger, api design]}
+  - {slug: nestjs, name: NestJS, category: backend, aliases: [nestjs, nest.js, express.js, expressjs]}
+  - {slug: postgres, name: PostgreSQL, category: backend, aliases: [postgres, postgresql, prisma, typeorm, pgbouncer]}
+  - {slug: redis, name: Redis and caching, category: backend, aliases: [redis, memcached, caching, elasticache]}
+  - {slug: message-queues, name: Queues and async jobs, category: backend, aliases: [bullmq, rabbitmq, sqs, kafka, message queue, celery]}
+  - {slug: auth-oauth, name: Auth, OAuth and JWT, category: backend, aliases: [oauth, jwt, openid, sso, cognito, clerk, auth0]}
+  - {slug: testing, name: Automated testing, category: backend, aliases: [jest, pytest, unit test, integration test, e2e, test coverage, cypress, playwright]}
+  - {slug: system-design, name: System design, category: backend, aliases: [system design, scalability, distributed system, high availability, architecture design]}
+  - {slug: microservices, name: Microservices, category: backend, aliases: [microservice, event-driven, service mesh, domain-driven]}
+  - {slug: performance-tuning, name: Performance tuning, category: backend, aliases: [performance tuning, latency reduction, profiling, p99, throughput, load testing]}
+  # Delivery and cloud
+  - {slug: ci-cd, name: CI/CD, category: cloud, aliases: [ci/cd, github actions, jenkins, gitlab ci, circleci, pipeline]}
+  - {slug: docker, name: Docker, category: cloud, aliases: [docker, dockerfile, docker compose, containers]}
+  - {slug: kubernetes, name: Kubernetes, category: cloud, aliases: [kubernetes, k8s, helm, eks, gke]}
+  - {slug: terraform, name: Terraform and IaC, category: cloud, aliases: [terraform, infrastructure as code, pulumi, cloudformation, ansible]}
+  - {slug: aws-core, name: AWS core services, category: cloud, aliases: [aws, ec2, s3, rds, cloudfront, iam roles, ecs]}
+  - {slug: aws-lambda, name: AWS Lambda and serverless, category: cloud, aliases: [lambda, serverless, eventbridge, api gateway, step functions]}
+  - {slug: aws-cdk, name: AWS CDK, category: cloud, aliases: [aws cdk, cdk]}
+  - {slug: observability, name: Observability, category: cloud, aliases: [prometheus, grafana, datadog, opentelemetry, cloudwatch, sentry, monitoring, tracing]}
+  - {slug: sre-practices, name: SRE and incident management, category: cloud, aliases: [sre, slo, sla, on-call, postmortem, incident management, reliability]}
+  # AI
+  - {slug: llm-apis, name: LLM APIs, category: ai, aliases: [claude api, openai api, anthropic, gpt-4, llm, llama, gemini, bedrock]}
+  - {slug: prompt-engineering, name: Prompt engineering, category: ai, aliases: [prompt engineering, prompt design, few-shot, system prompt, prompting]}
+  - {slug: rag, name: Retrieval-augmented generation, category: ai, aliases: [rag, retrieval-augmented, retrieval augmented, semantic search, reranking]}
+  - {slug: embeddings-vector-db, name: Embeddings and vector search, category: ai, aliases: [embeddings, pgvector, pinecone, weaviate, qdrant, faiss, vector database, vector search]}
+  - {slug: llm-evals, name: LLM evals, category: ai, aliases: [llm eval, evals, llm-as-judge, ragas, benchmark suite, evaluation harness]}
+  - {slug: agents-tool-use, name: Agents and tool use, category: ai, aliases: [agent, tool use, function calling, langchain, langgraph, multi-agent]}
+  - {slug: mcp, name: Model Context Protocol, category: ai, aliases: [mcp, model context protocol]}
+  - {slug: ml-fundamentals, name: ML fundamentals, category: ai, aliases: [machine learning, scikit-learn, pytorch, tensorflow, neural network, xgboost, deep learning]}
+  - {slug: fine-tuning, name: Fine-tuning, category: ai, aliases: [fine-tuning, fine tuning, lora, peft, rlhf]}
+  - {slug: llm-safety, name: LLM safety and guardrails, category: ai, aliases: [guardrails, prompt injection, llm safety, red teaming, content moderation]}
+  - {slug: data-pipelines, name: Data pipelines, category: ai, aliases: [etl, data pipeline, airflow, dbt, airbyte, data warehouse, snowflake]}
+  # Security
+  - {slug: owasp-web-security, name: Web application security, category: security, aliases: [owasp, xss, sql injection, csrf, appsec, penetration test, burp suite]}
+  - {slug: iam-least-privilege, name: IAM and least privilege, category: security, aliases: [iam policies, least privilege, rbac, scp, access management, iam]}
+  - {slug: cloud-security-posture, name: Cloud security posture, category: security, aliases: [cspm, security hub, cis benchmark, guardduty, prowler, cloud security]}
+  - {slug: threat-modeling, name: Threat modeling, category: security, aliases: [threat model, stride, attack surface, risk assessment]}
+  - {slug: secrets-management, name: Secrets management, category: security, aliases: [secrets manager, vault, kms, secret rotation, parameter store]}
+  - {slug: container-security, name: Container security, category: security, aliases: [trivy, image scanning, container security, falco, pod security]}
+  - {slug: incident-response, name: Incident response, category: security, aliases: [incident response, forensics, soc, runbook, dfir]}
+  - {slug: security-logging-detection, name: Logging and detection, category: security, aliases: [siem, splunk, cloudtrail, detection engineering, sigma, wazuh, elk]}
+  - {slug: compliance-frameworks, name: Compliance frameworks, category: security, aliases: [soc 2, iso 27001, gdpr, hipaa, pci, compliance, nist]}
+  - {slug: cryptography-basics, name: Cryptography basics, category: security, aliases: [cryptography, encryption, aes, pki, certificates, hashing]}
+  # Customer-facing and GTM
+  - {slug: customer-discovery, name: Customer discovery and requirements, category: fde, aliases: [customer-facing, requirements gathering, stakeholder, client workshops, discovery calls, on-site]}
+  - {slug: technical-writing, name: Technical writing, category: fde, aliases: [technical writing, documentation, runbooks, design docs, tutorials]}
+  - {slug: webhooks-integrations, name: APIs, webhooks and integrations, category: fde, aliases: [webhook, third-party integration, api integration, salesforce integration, stripe, zapier]}
+  - {slug: demo-prototyping, name: Demos and prototyping, category: fde, aliases: [prototype, proof of concept, poc, demo, streamlit, gradio, hackathon]}
+  - {slug: production-debugging, name: Production debugging, category: fde, aliases: [debugging, root cause, production issues, troubleshooting, triage]}
+  - {slug: crm-automation, name: CRM automation, category: gtm, aliases: [hubspot, salesforce, crm, pipedrive, lead scoring]}
+  - {slug: workflow-automation, name: Workflow automation, category: gtm, aliases: [n8n, make.com, workflow automation, zapier, automation workflows, no-code]}
+  - {slug: data-enrichment, name: Data enrichment, category: gtm, aliases: [data enrichment, clay, apollo, lead enrichment, clearbit, lead generation]}
+  - {slug: web-scraping, name: Web scraping, category: gtm, aliases: [scraping, scrapy, beautifulsoup, puppeteer, crawler]}
+  - {slug: sales-process-basics, name: Sales process basics, category: gtm, aliases: [sales process, outbound, sdr, pipeline management, cold email, sales funnel]}
+  - {slug: analytics-reporting, name: Analytics and reporting, category: gtm, aliases: [analytics, dashboards, metabase, looker, tableau, reporting, funnel analysis]}
+  # Leadership
+  - {slug: code-review, name: Code review, category: lead, aliases: [code review, pair programming, review standards]}
+  - {slug: tech-leadership, name: Tech leadership and mentoring, category: lead, aliases: [tech lead, led a team, team lead, mentored, mentoring, engineering manager]}
+  - {slug: architecture-decisions, name: Architecture decisions, category: lead, aliases: [adr, architecture decision, technical strategy, design review, rfc]}
+  - {slug: engineering-planning, name: Planning and estimation, category: lead, aliases: [sprint planning, roadmap planning, estimation, scrum, agile, delivery planning]}

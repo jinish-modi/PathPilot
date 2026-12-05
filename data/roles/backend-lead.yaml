@@ -1,0 +1,21 @@
+slug: backend-lead
+title: Backend Lead
+description: Leads a backend team. Owns system design, quality bar and delivery as well as the code.
+skills:
+  - {skill: system-design, level: 3, weight: 3}
+  - {skill: tech-leadership, level: 3, weight: 3}
+  - {skill: postgres, level: 3, weight: 2.5}
+  - {skill: microservices, level: 3, weight: 2.5}
+  - {skill: performance-tuning, level: 3, weight: 2.5}
+  - {skill: code-review, level: 3, weight: 2.5}
+  - {skill: architecture-decisions, level: 3, weight: 2.5}
+  - {skill: engineering-planning, level: 3, weight: 2.5}
+  - {skill: message-queues, level: 3, weight: 2}
+  - {skill: auth-oauth, level: 3, weight: 2}
+  - {skill: testing, level: 3, weight: 2}
+  - {skill: ci-cd, level: 3, weight: 2}
+  - {skill: observability, level: 3, weight: 2}
+  - {skill: rest-api-design, level: 3, weight: 2}
+  - {skill: redis, level: 2, weight: 1.5}
+  - {skill: typescript, level: 3, weight: 1.5}
+  - {skill: nestjs, level: 3, weight: 1}

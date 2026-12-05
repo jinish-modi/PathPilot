@@ -1,0 +1,230 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(uuid()) @db.Uuid
+  authId        String   @unique @map("auth_id")
+  email         String
+  name          String?
+  timezone      String   @default("UTC")
+  nudgeOptIn    Boolean  @default(true) @map("nudge_opt_in")
+  lastNudgedAt  DateTime? @map("last_nudged_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  profiles       Profile[]
+  roadmaps       Roadmap[]
+  progressEvents ProgressEvent[]
+  suggestions    ResourceSuggestion[]
+
+  @@map("users")
+}
+
+model Profile {
+  id              String   @id @default(uuid()) @db.Uuid
+  userId          String   @map("user_id") @db.Uuid
+  cvHash          String   @map("cv_hash")
+  /// AES-256-GCM encrypted, PII-stripped CV text. The uploaded file itself is never stored.
+  cvText          String   @map("cv_text")
+  parsedJson      Json     @map("parsed_json")
+  yearsExperience Float    @map("years_experience")
+  currentRole     String?  @map("current_role")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  roadmaps Roadmap[]
+
+  @@unique([userId, cvHash])
+  @@map("profiles")
+}
+
+model Skill {
+  id       String @id @default(uuid()) @db.Uuid
+  slug     String @unique
+  name     String
+  category String
+  aliases  String[] @default([])
+
+  roleSkills RoleSkill[]
+  gapItems   GapItem[]
+
+  @@map("skills")
+}
+
+model Role {
+  id          String @id @default(uuid()) @db.Uuid
+  slug        String @unique
+  title       String
+  description String
+
+  skills   RoleSkill[]
+  roadmaps Roadmap[]
+
+  @@map("roles")
+}
+
+model RoleSkill {
+  roleId        String @map("role_id") @db.Uuid
+  skillId       String @map("skill_id") @db.Uuid
+  requiredLevel Int    @map("required_level")
+  weight        Float
+
+  role  Role  @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, skillId])
+  @@map("role_skills")
+}
+
+model Roadmap {
+  id            String   @id @default(uuid()) @db.Uuid
+  userId        String   @map("user_id") @db.Uuid
+  profileId     String   @map("profile_id") @db.Uuid
+  roleId        String?  @map("role_id") @db.Uuid
+  customGoal    String?  @map("custom_goal")
+  hoursPerWeek  Int      @map("hours_per_week")
+  totalWeeks    Int?     @map("total_weeks")
+  readiness     Int?
+  summary       String?
+  status        String   @default("queued") // queued | ready | failed
+  version       Int      @default(1)
+  startDate     DateTime @default(now()) @map("start_date")
+  promptVersion String?  @map("prompt_version")
+  error         String?
+  cacheHit      Boolean  @default(false) @map("cache_hit")
+  /// true when the first model answer failed validation and the repair call fixed it
+  repaired      Boolean  @default(false)
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  profile  Profile   @relation(fields: [profileId], references: [id], onDelete: Cascade)
+  role     Role?     @relation(fields: [roleId], references: [id])
+  phases   Phase[]
+  gapItems GapItem[]
+
+  @@index([userId, status])
+  @@map("roadmaps")
+}
+
+model Phase {
+  id              String @id @default(uuid()) @db.Uuid
+  roadmapId       String @map("roadmap_id") @db.Uuid
+  order           Int
+  title           String
+  goal            String
+  projectTitle    String @map("project_title")
+  projectBrief    String @map("project_brief")
+  projectAcceptance Json @default("[]") @map("project_acceptance")
+
+  roadmap Roadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  tasks   Task[]
+
+  @@index([roadmapId, order])
+  @@map("phases")
+}
+
+model Task {
+  id         String    @id @default(uuid()) @db.Uuid
+  phaseId    String    @map("phase_id") @db.Uuid
+  week       Int
+  order      Int
+  title      String
+  why        String
+  estHours   Float     @map("est_hours")
+  resourceId String?   @map("resource_id") @db.Uuid
+  doneAt     DateTime? @map("done_at")
+
+  phase          Phase           @relation(fields: [phaseId], references: [id], onDelete: Cascade)
+  resource       Resource?       @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  progressEvents ProgressEvent[]
+
+  @@index([phaseId, week])
+  @@map("tasks")
+}
+
+model Resource {
+  id            String    @id @default(uuid()) @db.Uuid
+  title         String
+  url           String    @unique
+  provider      String
+  type          String
+  skillIds      String[]  @map("skill_ids") @db.Uuid
+  level         Int
+  estHours      Float     @map("est_hours")
+  free          Boolean   @default(true)
+  description   String    @default("")
+  // `embedding vector(1024)` and its HNSW index are created in the migration SQL (Prisma has no vector type).
+  lastCheckedAt DateTime? @map("last_checked_at")
+  linkOk        Boolean   @default(true) @map("link_ok")
+
+  tasks Task[]
+
+  @@map("resources")
+}
+
+model GapItem {
+  id        String  @id @default(uuid()) @db.Uuid
+  roadmapId String  @map("roadmap_id") @db.Uuid
+  skillId   String  @map("skill_id") @db.Uuid
+  have      Int
+  need      Int
+  weight    Float   @default(1)
+  note      String?
+
+  roadmap Roadmap @relation(fields: [roadmapId], references: [id], onDelete: Cascade)
+  skill   Skill   @relation(fields: [skillId], references: [id])
+
+  @@index([roadmapId])
+  @@map("gap_items")
+}
+
+model ProgressEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  taskId    String?  @map("task_id") @db.Uuid
+  type      String // task_done | task_undone | replan
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task Task? @relation(fields: [taskId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@map("progress_events")
+}
+
+model LlmCall {
+  id           String   @id @default(uuid()) @db.Uuid
+  purpose      String
+  model        String
+  inputTokens  Int      @map("input_tokens")
+  outputTokens Int      @map("output_tokens")
+  cacheReadTokens Int   @default(0) @map("cache_read_tokens")
+  costUsd      Float    @map("cost_usd")
+  latencyMs    Int      @map("latency_ms")
+  ok           Boolean
+  roadmapId    String?  @map("roadmap_id") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("llm_calls")
+}
+
+model ResourceSuggestion {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  title     String
+  url       String
+  skill     String?
+  note      String?
+  status    String   @default("pending") // pending | approved | rejected
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("resource_suggestions")
+}

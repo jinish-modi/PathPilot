@@ -1,0 +1,19 @@
+slug: ai-engineer
+title: AI Engineer
+description: Builds products on top of LLMs. Retrieval, evals, tools and the production plumbing around them.
+skills:
+  - {skill: python, level: 3, weight: 2}
+  - {skill: llm-apis, level: 3, weight: 3}
+  - {skill: prompt-engineering, level: 3, weight: 2.5}
+  - {skill: rag, level: 3, weight: 3}
+  - {skill: embeddings-vector-db, level: 2, weight: 2}
+  - {skill: llm-evals, level: 3, weight: 3}
+  - {skill: agents-tool-use, level: 2, weight: 2}
+  - {skill: mcp, level: 1, weight: 1}
+  - {skill: ml-fundamentals, level: 2, weight: 1.5}
+  - {skill: llm-safety, level: 2, weight: 1.5}
+  - {skill: fine-tuning, level: 1, weight: 1}
+  - {skill: sql, level: 2, weight: 1}
+  - {skill: docker, level: 2, weight: 1}
+  - {skill: rest-api-design, level: 2, weight: 1}
+  - {skill: testing, level: 2, weight: 1}

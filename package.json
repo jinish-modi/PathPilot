@@ -1,0 +1,30 @@
+{
+  "name": "pathpilot",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "dev": "turbo run dev --parallel",
+    "db:up": "docker compose up -d postgres redis",
+    "db:migrate": "pnpm --filter @pathpilot/api prisma:deploy",
+    "db:seed": "pnpm --filter @pathpilot/api seed",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,yml,yaml}\" --ignore-path .gitignore"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.3.3",
+    "turbo": "^2.3.3",
+    "typescript": "~5.6.3",
+    "typescript-eslint": "^8.74.0",
+    "yaml": "^2.9.1"
+  }
+}

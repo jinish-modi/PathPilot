@@ -1,0 +1,18 @@
+slug: forward-deployed-engineer
+title: Forward Deployed Engineer
+description: Embeds with customers, turns messy requirements into working integrations, and debugs whatever breaks in their environment.
+skills:
+  - {skill: customer-discovery, level: 3, weight: 3}
+  - {skill: webhooks-integrations, level: 3, weight: 3}
+  - {skill: production-debugging, level: 3, weight: 2.5}
+  - {skill: demo-prototyping, level: 3, weight: 2.5}
+  - {skill: python, level: 3, weight: 2}
+  - {skill: sql, level: 3, weight: 2}
+  - {skill: rest-api-design, level: 3, weight: 2}
+  - {skill: data-pipelines, level: 2, weight: 2}
+  - {skill: technical-writing, level: 2, weight: 2}
+  - {skill: llm-apis, level: 2, weight: 2}
+  - {skill: prompt-engineering, level: 2, weight: 1.5}
+  - {skill: aws-core, level: 2, weight: 1.5}
+  - {skill: docker, level: 2, weight: 1}
+  - {skill: git, level: 2, weight: 0.5}

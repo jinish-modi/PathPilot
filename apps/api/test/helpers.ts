@@ -24,7 +24,7 @@ export interface TestApp {
 export async function makeApp(env: Record<string, string> = {}, llm?: LlmClient): Promise<TestApp> {
   Object.assign(process.env, {
     NODE_ENV: 'test', DATABASE_URL: TEST_DB, REDIS_URL: TEST_REDIS, ENCRYPTION_KEY: 'ab'.repeat(32), AUTH_MODE: 'dev', LLM_MODE: 'mock',
-    EMBEDDINGS_PROVIDER: 'local', EMAIL_PROVIDER: 'console', ADMIN_EMAILS: 'admin@test.dev', CRON_SECRET: 'cron-secret', ROADMAPS_PER_DAY: '5', RUN_WORKER: 'true',
+    EMBEDDINGS_PROVIDER: 'local', EMAIL_PROVIDER: 'console', ADMIN_EMAILS: 'admin@test.dev', CRON_SECRET: 'cron-secret', ROADMAPS_PER_DAY: '5', RUN_WORKER: 'true', RATE_LIMIT_ENABLED: 'false',
     DATA_DIR: new URL('../../../data', `file://${__dirname}/`).pathname, ...env,
   });
   let b = Test.createTestingModule({ imports: [AppModule] });

@@ -4,7 +4,9 @@ import { Public } from '../auth/auth.types';
 import { AppConfig, CONFIG } from '../config/config';
 import { LinkCheckService } from '../resources/link-check.service';
 import { NudgeService } from './nudge.service';
+import { Throttle } from '../security/rate-limit.decorator';
 
+@Throttle('internal', 10)
 @Controller('internal')
 export class NotificationsController {
   constructor(private readonly nudges: NudgeService, private readonly links: LinkCheckService, @Inject(CONFIG) private readonly cfg: AppConfig) {}

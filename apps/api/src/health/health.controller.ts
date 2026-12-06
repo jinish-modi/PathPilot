@@ -3,7 +3,9 @@ import Redis from 'ioredis';
 import { PrismaService } from '../prisma/prisma.service';
 import { REDIS } from '../redis/redis.module';
 import { Public } from '../auth/auth.types';
+import { SkipThrottle } from '../security/rate-limit.decorator';
 
+@SkipThrottle()
 @Controller('health')
 export class HealthController {
   constructor(private readonly prisma: PrismaService, @Inject(REDIS) private readonly redis: Redis) {}

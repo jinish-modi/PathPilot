@@ -9,10 +9,13 @@ import { AppConfig, CONFIG } from './config/config';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
-  app.set('trust proxy', 1);
   configureApp(app);
   const cfg = app.get<AppConfig>(CONFIG);
-  await app.listen(cfg.PORT, '0.0.0.0');
+  const server = await app.listen(cfg.PORT, '0.0.0.0');
+  // Slow-loris protection: bound how long a client may take to send headers/body.
+  server.headersTimeout = 20_000;
+  server.requestTimeout = 60_000;
+  server.keepAliveTimeout = 5_000;
   new Logger('Bootstrap').log(`PathPilot API on :${cfg.PORT} (auth=${cfg.AUTH_MODE}, llm=${cfg.LLM_MODE}, embeddings=${cfg.EMBEDDINGS_PROVIDER})`);
 }
 bootstrap().catch((e) => {

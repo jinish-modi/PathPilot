@@ -25,4 +25,11 @@ describe('loadConfig', () => {
     expect(() => loadConfig({ DATABASE_URL: 'x', ENCRYPTION_KEY: 'short' })).toThrow(/Invalid environment/);
     expect(() => loadConfig({ ENCRYPTION_KEY: 'f'.repeat(64) })).toThrow(/DATABASE_URL/);
   });
+  it('refuses wildcard CORS and disabled rate limiting in production', () => {
+    const prod = { ...base, NODE_ENV: 'production', AUTH_MODE: 'clerk', CLERK_JWKS_URL: 'https://a', CLERK_ISSUER: 'https://a', ENCRYPTION_KEY: 'ab'.repeat(32) };
+    expect(() => loadConfig({ ...prod, CORS_ORIGIN: '*' })).toThrow(/CORS_ORIGIN/);
+    expect(() => loadConfig({ ...prod, CORS_ORIGIN: 'app.example.com' })).toThrow(/CORS_ORIGIN/);
+    expect(() => loadConfig({ ...prod, CORS_ORIGIN: 'https://app.example.com', RATE_LIMIT_ENABLED: 'false' })).toThrow(/RATE_LIMIT/);
+    expect(loadConfig({ ...prod, CORS_ORIGIN: 'https://app.example.com' }).TRUST_PROXY).toBe('0');
+  });
 });

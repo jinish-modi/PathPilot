@@ -43,20 +43,24 @@ Pipeline for one roadmap: **parse** the CV (cheap model, structured output, evid
 | `infra` | AWS CDK: weekly-nudge and nightly link-check schedules (thin Lambdas calling the API) |
 | `data` | 61 skills, 6 role definitions, 213 free resources |
 
+## Security
+
+Rate limiting (global per IP and per user, stricter on expensive routes, auth-failure lockout), spoof-proof client IPs, strict CSP and security headers on API and web, validated input and size limits, owner-checked data access, encrypted CV text, and automated dependency, CodeQL and secret scanning. Details, operating notes and accepted advisories are in [SECURITY.md](SECURITY.md).
+
 ## Design decisions
 
 - **Code does the arithmetic, the model does the writing.** Gap scoring, hour budgets and week math are deterministic and unit-tested; the model only parses and plans.
 - **The model cannot invent links.** It may only reference resource ids from the retrieved candidates; anything else fails validation and is repaired or rejected.
 - **Two model tiers.** A cheap model parses, a stronger one plans. Models, prompts and prices are configurable and every call logs tokens, cost and latency (never content) to `llm_calls`; `/admin/llm` shows cost per roadmap.
 - **Privacy.** Email, phone, profile links and addresses are stripped before text reaches the model or database; the remaining CV text is AES-256-GCM encrypted at rest; owner checks return 404; Settings has delete-my-data and delete-account.
-- **Abuse limits.** 5 roadmaps, 20 CV uploads and 10 resource suggestions per user per day; 5 MB uploads with magic-byte sniffing; a failed roadmap refunds its quota.
+- **Abuse limits.** Per-minute rate limits (IP and user) plus daily quotas: 5 roadmaps, 20 CV uploads and 10 resource suggestions per user per day; 5 MB uploads with magic-byte sniffing; a failed roadmap refunds its quota.
 - **Schedulers stay dumb.** Lambdas hold no DB credentials; they call cron-secret-guarded internal endpoints (`/internal/nudges/run`, `/internal/links/check`).
 
 ## Tests
 
 ```bash
-pnpm lint && pnpm typecheck && pnpm test      # unit tests: shared 20, api 53, web 10, infra 8
-pnpm --filter @pathpilot/api test:e2e         # 54 API flow tests (needs Postgres + Redis, see apps/api/test/helpers.ts)
+pnpm lint && pnpm typecheck && pnpm test      # unit tests: shared 20, api 58, web 10, infra 8
+pnpm --filter @pathpilot/api test:e2e         # 64 API flow tests (needs Postgres + Redis, see apps/api/test/helpers.ts)
 node apps/web/e2e/flow.mjs                    # browser flow + axe accessibility checks (Playwright; needs running web + api)
 cd services/evals && python -m pytest         # 9 tests
 ```

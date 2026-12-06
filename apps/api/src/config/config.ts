@@ -35,6 +35,12 @@ const Env = z.object({
   UPLOAD_MAX_BYTES: z.coerce.number().int().default(5 * 1024 * 1024),
   PLAN_CACHE_TTL_SECONDS: z.coerce.number().int().default(7 * 24 * 3600),
   RUN_WORKER: bool.default('true'),
+  /** Hops of reverse proxy to trust for X-Forwarded-For: 0/false = none (use the socket address), N = hop count, or a preset like loopback. */
+  TRUST_PROXY: z.string().default('0'),
+  RATE_LIMIT_ENABLED: bool.default('true'),
+  RATE_LIMIT_IP_PER_MIN: z.coerce.number().int().min(1).default(120),
+  RATE_LIMIT_USER_PER_MIN: z.coerce.number().int().min(1).default(90),
+  AUTH_FAIL_MAX: z.coerce.number().int().min(1).default(20),
   CRON_SECRET: z.string().optional().default(''),
 });
 
@@ -54,6 +60,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (c.EMBEDDINGS_PROVIDER === 'voyage' && !c.VOYAGE_API_KEY) throw new Error('EMBEDDINGS_PROVIDER=voyage needs VOYAGE_API_KEY');
   if (c.EMBEDDINGS_PROVIDER === 'openai' && !c.OPENAI_API_KEY) throw new Error('EMBEDDINGS_PROVIDER=openai needs OPENAI_API_KEY');
   if (c.EMAIL_PROVIDER === 'resend' && !c.RESEND_API_KEY) throw new Error('EMAIL_PROVIDER=resend needs RESEND_API_KEY');
+  if (c.NODE_ENV === 'production' && c.CORS_ORIGIN.split(',').some((o) => o.trim() === '*' || !/^https?:\/\//.test(o.trim()))) throw new Error('CORS_ORIGIN must list explicit http(s) origins in production, never *');
+  if (c.NODE_ENV === 'production' && !c.RATE_LIMIT_ENABLED) throw new Error('RATE_LIMIT_ENABLED cannot be false in production');
   if (c.NODE_ENV === 'production' && /^0+$/.test(c.ENCRYPTION_KEY)) throw new Error('ENCRYPTION_KEY must be a real secret in production');
   return c;
 }

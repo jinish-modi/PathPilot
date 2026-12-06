@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { AuthUser, CurrentUser } from '../auth/auth.types';
 import { UuidPipe, ZodPipe } from '../common/zod.pipe';
 import { ProfilesService } from './profiles.service';
+import { Throttle } from '../security/rate-limit.decorator';
 
 const TextBody = z.object({ text: z.string().optional() }).passthrough();
 
@@ -14,6 +15,7 @@ export class ProfilesController {
 
   /** multipart `file` (PDF/DOCX/TXT, max 5 MB) or a JSON / form field `text`. */
   @Post()
+  @Throttle('upload', 10)
   @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 5 * 1024 * 1024, files: 1 } }))
   create(@CurrentUser() u: AuthUser, @UploadedFile() file: Express.Multer.File | undefined, @Body(new ZodPipe(TextBody)) body: z.infer<typeof TextBody>) {
     return this.profiles.create(u.id, { file: file ? { buffer: file.buffer, originalname: file.originalname } : undefined, text: body.text });

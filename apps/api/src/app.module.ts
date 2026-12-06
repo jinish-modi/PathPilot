@@ -13,12 +13,13 @@ import { ProfilesModule } from './profiles/profiles.module';
 import { RedisModule } from './redis/redis.module';
 import { ResourcesModule } from './resources/resources.module';
 import { RoadmapsModule } from './roadmaps/roadmaps.module';
+import { SecurityModule } from './security/security.module';
 import { SeedModule } from './seed/seed.module';
 import { TasksModule } from './tasks/tasks.module';
 
 @Module({
   imports: [
-    ConfigModule, PrismaModule, RedisModule, AuthModule, LlmModule, GoalsModule, GapsModule, ResourcesModule,
+    ConfigModule, PrismaModule, RedisModule, AuthModule, SecurityModule, LlmModule, GoalsModule, GapsModule, ResourcesModule,
     ProfilesModule, RoadmapsModule, TasksModule, MeModule, NotificationsModule, AdminModule, HealthModule, SeedModule,
   ],
 })

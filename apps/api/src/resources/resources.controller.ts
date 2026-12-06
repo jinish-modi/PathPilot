@@ -5,6 +5,7 @@ import { AdminOnly, AuthUser, CurrentUser, Public } from '../auth/auth.types';
 import { ZodPipe } from '../common/zod.pipe';
 import { LinkCheckService } from './link-check.service';
 import { ResourcesService } from './resources.service';
+import { Throttle } from '../security/rate-limit.decorator';
 
 const ListQuery = z.object({
   skill: z.string().max(60).optional(),
@@ -24,6 +25,7 @@ export class ResourcesController {
   }
 
   @Post('resources/suggest')
+  @Throttle('suggest', 10, 3600)
   suggest(@CurrentUser() u: AuthUser, @Body(new ZodPipe(SuggestResourceBody)) body: z.infer<typeof SuggestResourceBody>) {
     return this.resources.suggest(u.id, body);
   }

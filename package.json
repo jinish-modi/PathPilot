@@ -12,7 +12,9 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "dev": "turbo run dev --parallel",
-    "db:up": "docker compose up -d postgres redis",
+    "start": "pm2 start ecosystem.config.cjs",
+    "stop": "pm2 stop ecosystem.config.cjs",
+    "restart": "pm2 restart ecosystem.config.cjs --update-env",
     "db:migrate": "pnpm --filter @pathpilot/api prisma:deploy",
     "db:seed": "pnpm --filter @pathpilot/api seed",
     "format": "prettier --write \"**/*.{ts,tsx,json,md,yml,yaml}\" --ignore-path .gitignore"

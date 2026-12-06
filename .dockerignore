@@ -1,9 +1,0 @@
-node_modules
-**/node_modules
-**/dist
-**/.next
-.git
-.turbo
-**/.env
-services/evals/.pytest_cache
-infra/cdk.out

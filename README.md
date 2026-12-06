@@ -5,21 +5,17 @@ PathPilot finds the skills you are missing, retrieves real free resources for ea
 
 ## Run it
 
-```bash
-git clone <this repo> && cd PathPilot
-docker compose up --build        # web :3000, api :4000/api/v1
-# open http://localhost:3000 and sign in with any email (dev sign-in)
-```
-
-The default stack is fully offline: a deterministic **mock LLM**, local hashing embeddings, dev sign-in and emails printed to the API log. That proves the whole pipeline works, but plan quality is only meaningful with a real model. To use Claude, put `LLM_MODE=anthropic` and `ANTHROPIC_API_KEY=...` in a `.env` next to `docker-compose.yml`.
-
-Without Docker for the apps (needs Postgres 16 with pgvector and Redis):
+Requirements: Node 22, pnpm, Postgres 16 with the `pgvector` extension, Redis 7, and [pm2](https://pm2.keymetrics.io) (`npm i -g pm2`).
 
 ```bash
-pnpm install
-pnpm db:up && cp apps/api/.env.example apps/api/.env && pnpm db:migrate && pnpm db:seed
-pnpm dev                          # web :3000, api :4000
+pnpm install && cp apps/api/.env.example apps/api/.env      # set DATABASE_URL, REDIS_URL, ENCRYPTION_KEY (openssl rand -hex 32)
+pnpm build && pnpm db:migrate && pnpm db:seed               # compile, create tables, load roles/skills/resources
+pnpm start                                                   # pm2 starts api :4000 and web :3000 (fork mode, 1 instance each)
 ```
+
+Open http://localhost:3000 and sign in with any email (dev sign-in). Day to day: `pm2 status`, `pm2 logs`, `pnpm restart`, `pnpm stop`; `pm2 save && pm2 startup` to survive reboots. `NEXT_PUBLIC_*` values (`apps/web/.env.local`) are baked in at build time, so rebuild the web app after changing them. `NODE_ENV` is read from `apps/api/.env`: `production` forbids dev auth, so for a real deployment set `AUTH_MODE=clerk` (plus the Clerk keys), a real `ENCRYPTION_KEY`, and `LLM_MODE=anthropic` with `ANTHROPIC_API_KEY`.
+
+The default config is fully offline: a deterministic **mock LLM**, local hashing embeddings and emails printed to the API log. That proves the pipeline works, but plan quality is only meaningful with a real model.
 
 ## Architecture
 
@@ -88,7 +84,7 @@ These numbers validate the harness and the pipeline's guarantees (links, hours, 
 
 ## Known limitations
 
-- Not exercised against real services here: the Anthropic client (tested against a fake SDK), Voyage/OpenAI embeddings, Clerk, Resend, and a deployed AWS stack. Docker images and `docker-compose.yml` were written but not built in the development sandbox (no Docker daemon).
+- Not exercised against real services here: the Anthropic client (tested against a fake SDK), Voyage/OpenAI embeddings, Clerk, Resend, and a deployed AWS stack.
 - Resource URLs are curated by hand and **not verified** from the dev sandbox (no outbound network). CI runs `scripts/check-links.mjs` and the nightly job flips dead links off.
 - API tests use env-provided Postgres and Redis (CI service containers) rather than Testcontainers.
 - The roadmap page polls every 1.5 s while generating; the API also exposes an SSE stream.

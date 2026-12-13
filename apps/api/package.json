@@ -28,7 +28,7 @@
     "helmet": "^8.0.0",
     "ioredis": "^5.4.2",
     "jose": "^5.9.6",
-    "mammoth": "^1.8.0",
+    "mammoth": "^1.13.1",
     "multer": "^1.4.5-lts.1",
     "pdf-parse": "1.1.1",
     "reflect-metadata": "^0.2.2",
@@ -53,6 +53,6 @@
     "ts-jest": "^29.2.5",
     "ts-node": "^10.9.2",
     "typescript": "~5.6.3",
-    "typescript-eslint": "^8.18.2"
+    "typescript-eslint": "^8.75.0"
   }
 }
